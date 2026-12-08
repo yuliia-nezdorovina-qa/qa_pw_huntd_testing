@@ -8,13 +8,13 @@ export class GuestActionsComponent extends BaseComponent {
   }
 
   async clickSignIn() {
-    await this.step("Click 'Sign In' link", async () => {
+    await this.step(`Click "Sign In" link`, async () => {
       await this.signInLink.click();
     });
   }
 
   async clickSignUp() {
-    await this.step("Click 'Sign Up' link", async () => {
+    await this.step(`Click "Sign Up" link`, async () => {
       await this.signUpLink.click();
     });
   }

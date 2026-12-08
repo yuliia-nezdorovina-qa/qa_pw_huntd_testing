@@ -16,13 +16,13 @@ export class HeaderNavComponent extends BaseComponent {
   }
 
   async clickJobs() {
-    await this.step("Click Jobs link", async () => {
+    await this.step(`Click "Jobs" link`, async () => {
       await this.jobsLink.click();
     });
   }
 
   async clickChats() {
-    await this.step("Click Chats link", async () => {
+    await this.step(`Click "Chats" link`, async () => {
       await this.chatsLink.click();
     });
   }
