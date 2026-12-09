@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test";
 import { testStep } from "../../common/helpers/pw";
+import { HeaderComponent } from "../components/header/HeaderComponent";
 
 export class BasePage {
   _url;
@@ -7,6 +8,7 @@ export class BasePage {
   constructor(page, userId = 0) {
     this.page = page;
     this.userId = userId;
+    this.header = new HeaderComponent(page, userId);
   }
 
   async step(title, stepToRun) {
