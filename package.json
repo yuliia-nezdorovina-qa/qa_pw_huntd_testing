@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Playwright UI and API test automation framework for the Huntd application (huntd.tech) with Allure reporting",
   "scripts": {
+    "pretest": "node -e \"require('fs').rmSync('allure-results', { recursive: true, force: true })\"",
     "test": "npx playwright test",
     "test:ui": "npx playwright test --ui",
     "test:debug": "npx playwright test --debug",
