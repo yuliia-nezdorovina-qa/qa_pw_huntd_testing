@@ -4,6 +4,7 @@ import { HeaderComponent } from "../components/header/HeaderComponent";
 
 export class BasePage {
   _url;
+  _title;
 
   constructor(page, userId = 0) {
     this.page = page;
@@ -42,5 +43,26 @@ export class BasePage {
     await this.step(`Assert ${this._pageName()} page is opened`, async () => {
       await expect(this.page).toHaveURL(new RegExp(this.url()));
     });
+  }
+
+  titleText() {
+    if (this._title) {
+      return this._title;
+    } else {
+      throw new Error(`The property '_title' must be implemented`);
+    }
+  }
+
+  get title() {
+    return this.page.getByRole("heading", { name: this.titleText(), level: 1 });
+  }
+
+  async assertTitleVisible() {
+    await this.step(
+      `Assert "${this.titleText()}" title is visible`,
+      async () => {
+        await expect(this.title).toBeVisible();
+      },
+    );
   }
 }

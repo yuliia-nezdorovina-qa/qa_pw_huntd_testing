@@ -37,23 +37,26 @@ export class HeaderComponent extends BaseComponent {
   }
 
   async assertSignedIn() {
-    await this.step(`Assert user is Signed In`, async () => {
-      await expect(this.userMenu.root).toBeVisible();
-      await expect(this.guestActions.root).toBeHidden();
+    await this.step("Assert user is Signed In", async () => {
+      await expect(this.userMenu.root, "Profile menu is visible").toBeVisible();
+      await expect(
+        this.guestActions.root,
+        "Sign In and Sign up buttons are hidden",
+      ).toBeHidden();
     });
   }
 
   async assertSignedOut() {
-    await this.step(`Assert user is Signed Out`, async () => {
-      await expect(this.userMenu.root).toBeHidden();
-      await expect(this.guestActions.root).toBeVisible();
+    await this.step("Assert user is Signed Out", async () => {
+      await expect(this.userMenu.root, "Profile menu is hidden").toBeHidden();
+      await expect(
+        this.guestActions.root,
+        "Sign In and Sign up buttons are visible",
+      ).toBeVisible();
     });
   }
 
-  async assertVisible() {
-    await this.step("Assert header is visible", async () => {
-      await super.assertVisible();
-      await expect(this.logoLink).toBeVisible();
-    });
+  async assertOwnElementsVisible() {
+    await expect(this.logoLink, "Huntd logo is visible").toBeVisible();
   }
 }
