@@ -1,6 +1,6 @@
 import { test as base } from "@playwright/test";
-import { SignInPage } from "../../src/ui/pages/SignInPage";
-import { SignUpPage } from "../../src/ui/pages/SignUpPage";
+import { SignInPage } from "../../src/ui/pages/auth/SignInPage";
+import { SignUpPage } from "../../src/ui/pages/auth/SignUpPage";
 
 export const test = base.extend({
   signInPage: async ({ page }, use) => {
