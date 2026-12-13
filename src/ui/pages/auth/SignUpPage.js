@@ -15,4 +15,13 @@ export class SignUpPage extends BaseAuthPage {
       userId,
     );
   }
+
+  async signUp(user) {
+    await this.step("Sign up user", async () => {
+      await this.emailField.fill(user.email);
+      await this.passwordField.fill(user.password);
+      await this.repeatPasswordField.fill(user.password);
+      await this.clickSubmit();
+    });
+  }
 }

@@ -1,6 +1,8 @@
 import { test as base } from "@playwright/test";
 import { SignInPage } from "../../src/ui/pages/auth/SignInPage";
 import { SignUpPage } from "../../src/ui/pages/auth/SignUpPage";
+import { UserBuilder } from "../../src/common/testData/builders/UserBuilder";
+import { AuthFacade } from "../../src/ui/facades/AuthFacade";
 
 export const test = base.extend({
   signInPage: async ({ page }, use) => {
@@ -11,5 +13,17 @@ export const test = base.extend({
   signUpPage: async ({ page }, use) => {
     const signUpPage = new SignUpPage(page);
     await use(signUpPage);
+  },
+
+  registeredUser: async ({ browser, baseURL }, use) => {
+    const user = new UserBuilder().build();
+
+    const context = await browser.newContext({ baseURL });
+    const page = await context.newPage();
+    const authFacade = new AuthFacade(page);
+    await authFacade.registerUser(user);
+    await context.close();
+
+    await use(user);
   },
 });
