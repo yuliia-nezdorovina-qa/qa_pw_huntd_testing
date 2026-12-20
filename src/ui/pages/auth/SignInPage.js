@@ -41,4 +41,14 @@ export class SignInPage extends BaseAuthPage {
       },
     );
   }
+
+  async assertRedirectedFrom(path) {
+    await this.step(`Assert redirected to Sign in from "${path}"`, async () => {
+      await expect(this.page).toHaveURL(
+        new RegExp(
+          `/sign-in\\?redirectUrl=${encodeURIComponent(encodeURIComponent(path))}`,
+        ),
+      );
+    });
+  }
 }

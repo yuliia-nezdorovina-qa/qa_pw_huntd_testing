@@ -5,6 +5,7 @@ import { UserBuilder } from "../../src/common/testData/builders/UserBuilder";
 import { AuthFacade } from "../../src/ui/facades/AuthFacade";
 import { ChooseProfilePage } from "../../src/ui/pages/ChooseProfilePage";
 import { ForgotPasswordPage } from "../../src/ui/pages/auth/ForgotPasswordPage";
+import { ChatsPage } from "../../src/ui/pages/ChatsPage";
 
 export const test = base.extend({
   signInPage: async ({ page }, use) => {
@@ -20,6 +21,11 @@ export const test = base.extend({
   chooseProfilePage: async ({ page }, use) => {
     const chooseProfilePage = new ChooseProfilePage(page);
     await use(chooseProfilePage);
+  },
+
+  chatsPage: async ({ page }, use) => {
+    const chatsPage = new ChatsPage(page);
+    await use(chatsPage);
   },
 
   forgotPasswordPage: async ({ page }, use) => {
