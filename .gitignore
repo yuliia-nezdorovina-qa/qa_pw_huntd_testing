@@ -6,3 +6,4 @@ allure-report/
 .env
 playwright/.auth/
 .claude/
+CLAUDE.md
