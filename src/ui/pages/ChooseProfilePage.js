@@ -23,4 +23,16 @@ export class ChooseProfilePage extends BasePage {
       await expect(this.recruiterOption).toContainText("hiring talent");
     });
   }
+
+  async chooseRecruiter() {
+    await this.step('Choose "Recruiter" profile', async () => {
+      await this.recruiterOption.click();
+    });
+  }
+
+  async chooseCandidate() {
+    await this.step('Choose "Candidate" profile', async () => {
+      await this.candidateOption.click();
+    });
+  }
 }
