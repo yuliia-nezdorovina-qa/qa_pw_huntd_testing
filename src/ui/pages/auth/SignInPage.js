@@ -4,4 +4,17 @@ export class SignInPage extends BaseAuthPage {
   _url = "/sign-in";
   _title = "Welcome Back!";
   _submitText = "Sign In";
+
+  get signUpLink() {
+    return this.page
+      .getByText(/have an account/i)
+      .locator("..")
+      .getByRole("link", { name: "Sign up", exact: true });
+  }
+
+  async clickSignUpLink() {
+    await this.step('Click "Sign up" link', async () => {
+      await this.signUpLink.click();
+    });
+  }
 }

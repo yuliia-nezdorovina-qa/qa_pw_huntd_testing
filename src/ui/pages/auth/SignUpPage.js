@@ -1,5 +1,6 @@
 import { BaseAuthPage } from "./BaseAuthPage";
 import { PasswordField } from "../../components/form/PasswordField";
+import { expect } from "@playwright/test";
 
 export class SignUpPage extends BaseAuthPage {
   _url = "/sign-up";
@@ -22,6 +23,16 @@ export class SignUpPage extends BaseAuthPage {
       await this.passwordField.fill(user.password);
       await this.repeatPasswordField.fill(user.password);
       await this.clickSubmit();
+    });
+  }
+
+  get subtitle() {
+    return this.page.getByText("Create an account", { exact: true });
+  }
+
+  async assertSubtitleVisible() {
+    await this.step('Assert "Create an account" text is visible', async () => {
+      await expect(this.subtitle).toBeVisible();
     });
   }
 }
