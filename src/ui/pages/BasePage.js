@@ -65,4 +65,10 @@ export class BasePage {
       },
     );
   }
+
+  async goBack() {
+    await this.step("Click browser Back button", async () => {
+      await this.page.goBack();
+    });
+  }
 }
