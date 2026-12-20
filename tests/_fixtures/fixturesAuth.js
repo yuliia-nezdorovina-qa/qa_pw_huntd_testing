@@ -38,4 +38,10 @@ export const test = base.extend({
 
     await use(user);
   },
+
+  signedInUser: async ({ page }, use) => {
+    const user = new UserBuilder().build();
+    await new AuthFacade(page).registerUser(user);
+    await use(user);
+  },
 });
