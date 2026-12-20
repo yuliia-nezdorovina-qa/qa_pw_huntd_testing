@@ -12,9 +12,19 @@ export class SignInPage extends BaseAuthPage {
       .getByRole("link", { name: "Sign up", exact: true });
   }
 
+  get forgotPasswordLink() {
+    return this.page.getByRole("link", { name: "Forgot password" });
+  }
+
   async clickSignUpLink() {
     await this.step('Click "Sign up" link', async () => {
       await this.signUpLink.click();
+    });
+  }
+
+  async clickForgotPasswordLink() {
+    await this.step('Click "Forgot password" link', async () => {
+      await this.forgotPasswordLink.click();
     });
   }
 }
