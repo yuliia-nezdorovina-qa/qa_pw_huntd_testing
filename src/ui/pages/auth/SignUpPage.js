@@ -35,4 +35,17 @@ export class SignUpPage extends BaseAuthPage {
       await expect(this.subtitle).toBeVisible();
     });
   }
+
+  get signInLink() {
+    return this.page
+      .getByText(/already have an account/i)
+      .locator("..")
+      .getByRole("link", { name: "Sign In", exact: true });
+  }
+
+  async clickSignInLink() {
+    await this.step('Click "Sign In" link', async () => {
+      await this.signInLink.click();
+    });
+  }
 }

@@ -1,4 +1,5 @@
 import { BaseAuthPage } from "./BaseAuthPage";
+import { expect } from "@playwright/test";
 
 export class SignInPage extends BaseAuthPage {
   _url = "/sign-in";
@@ -26,5 +27,18 @@ export class SignInPage extends BaseAuthPage {
     await this.step('Click "Forgot password" link', async () => {
       await this.forgotPasswordLink.click();
     });
+  }
+
+  get subtitle() {
+    return this.page.getByText("Sign in to your account", { exact: true });
+  }
+
+  async assertSubtitleVisible() {
+    await this.step(
+      'Assert "Sign in to your account" text is visible',
+      async () => {
+        await expect(this.subtitle).toBeVisible();
+      },
+    );
   }
 }

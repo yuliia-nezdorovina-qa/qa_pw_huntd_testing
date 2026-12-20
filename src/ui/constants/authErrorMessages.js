@@ -3,4 +3,5 @@ export const EMPTY_PASSWORD = `Password is required`;
 export const WRONG_EMAIL = `Wrong email`;
 export const WRONG_CREDENTIALS = `Wrong credentials`;
 export const EMPTY_REPEAT_PASSWORD = `Please repeat your password`;
-export const PASSWORDS_DO_NOT_MATCH = `\Please make sure your passwords match`;
+export const PASSWORDS_DO_NOT_MATCH = `Please make sure your passwords match`;
+export const EMAIL_ALREADY_TAKEN = `Email is already taken.`;
