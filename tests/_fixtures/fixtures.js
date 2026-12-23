@@ -4,6 +4,7 @@ import { test as jobsTest } from "./fixturesJobs";
 import { test as candidatesTest } from "./fixturesCandidates";
 import { test as authTest } from "./fixturesAuth";
 import { test as homeTest } from "./fixturesHome";
+import { test as TopCompaniesTest } from "./fixturesTopCompanies";
 
 export const test = mergeTests(
   genericTest,
@@ -11,5 +12,6 @@ export const test = mergeTests(
   candidatesTest,
   authTest,
   homeTest,
+  TopCompaniesTest,
 );
 export { expect } from "@playwright/test";
