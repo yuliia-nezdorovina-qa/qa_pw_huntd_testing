@@ -54,3 +54,9 @@ export const SOCIAL_LINKS = [
   { name: "Twitter", domain: /(twitter|x)\.com/ },
   { name: "Instagram", domain: /instagram\.com/ },
 ];
+
+export const LEGAL_LINKS = [
+  { name: "Terms of use", path: "/terms-of-use.pdf" },
+  { name: "Cookies policy", path: "/cookies-policy.pdf" },
+  { name: "Privacy policy", path: "/privacy-policy.pdf" },
+];
