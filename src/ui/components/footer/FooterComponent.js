@@ -34,4 +34,14 @@ export class FooterComponent extends BaseComponent {
       await this.linkByName(name).click();
     });
   }
+
+  socialLink(title) {
+    return this.root.getByTitle(title, { exact: true });
+  }
+
+  async clickSocialLink(title) {
+    await this.step(`Click "${title}" social link`, async () => {
+      await this.socialLink(title).click();
+    });
+  }
 }

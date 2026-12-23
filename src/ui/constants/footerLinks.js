@@ -47,3 +47,10 @@ export const REMOTE_SALARIES_LINKS = [
   { name: "Solidity", path: "/salaries/web3-solidity" },
   { name: "Solana", path: "/salaries/web3-solana" },
 ];
+
+export const SOCIAL_LINKS = [
+  { name: "LinkedIn", domain: /linkedin\.com/ },
+  { name: "Facebook", domain: /facebook\.com/ },
+  { name: "Twitter", domain: /(twitter|x)\.com/ },
+  { name: "Instagram", domain: /instagram\.com/ },
+];
