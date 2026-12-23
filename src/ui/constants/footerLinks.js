@@ -33,3 +33,17 @@ export const REMOTE_JOBS_LINKS = [
   { name: "Solidity", path: "/jobs/web3-solidity" },
   { name: "Solana", path: "/jobs/web3-solana" },
 ];
+
+export const REMOTE_SALARIES_LINKS = [
+  { name: "Backend", path: "/salaries/web3-backend" },
+  { name: "Frontend", path: "/salaries/web3-frontend" },
+  { name: "Mobile", path: "/salaries/web3-mobile" },
+  { name: "Full-Stack", path: "/salaries/web3-full-stack" },
+  { name: "React", path: "/salaries/web3-react" },
+  { name: "Defi", path: "/salaries/web3-defi" },
+  { name: "Nft", path: "/salaries/web3-nft" },
+  { name: "Javascript", path: "/salaries/web3-javascript" },
+  { name: "Smart Contract", path: "/salaries/web3-smart-contract" },
+  { name: "Solidity", path: "/salaries/web3-solidity" },
+  { name: "Solana", path: "/salaries/web3-solana" },
+];
