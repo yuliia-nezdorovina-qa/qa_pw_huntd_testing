@@ -83,3 +83,37 @@ npm run allure:open
 ```
 
 The report is created in the `allure-report` folder. Run `npm test` again before generating a new report, so that the report shows only the latest run.
+
+## How to run the tests in Docker
+
+Docker Desktop (or Docker Engine) must be running.
+
+1. Build the image (once, and again after you change the code):
+
+```bash
+docker build -t huntd-tests .
+```
+
+2. Run the tests in a container:
+
+```bash
+docker run --rm --ipc=host huntd-tests
+```
+
+3. Optional: keep the Allure results on your computer, to build the report afterwards with `npm run allure:generate`:
+
+```bash
+docker run --rm --ipc=host -v "$(pwd)/allure-results:/app/allure-results" huntd-tests
+```
+
+The image is based on the official Playwright image (`mcr.microsoft.com/playwright`), so Node.js and the browsers are already installed. Its version must match the `@playwright/test` version in `package.json`.
+
+## Continuous integration (GitHub Actions)
+
+The workflow `.github/workflows/tests.yml` runs on every push to `task_solution` and `main`, on pull requests into `main`, and manually from the Actions tab. It has three jobs:
+
+1. **test**: installs Node and Chromium and runs the tests.
+2. **report**: builds the Allure report from the results (with the history of the previous report).
+3. **deploy**: publishes the report to GitHub Pages.
+
+The report link is shown in the `deploy` job of each run. The raw `allure-results` are kept as an artifact of the run for 14 days.
