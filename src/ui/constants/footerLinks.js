@@ -66,3 +66,20 @@ export const INFO_LINKS = [
   { name: "FAQs", path: "/pricing#faq" },
   { name: "Pricing", path: "/pricing" },
 ];
+
+export const PAGES_WITH_FOOTER = [
+  { path: "/" },
+  { path: "/for-companies" },
+  { path: "/jobs" },
+  { path: "/jobs/web3-backend" },
+  { path: "/jobs/company/coinbase" },
+  { path: "/candidates" },
+  { path: "/developers/solidity" },
+  { path: "/salaries/web3-backend" },
+  { path: "/web3-companies", withTopCompanies: false },
+  { path: "/pricing" },
+  { path: "/about-us" },
+  { path: "/sign-in" },
+  { path: "/sign-up" },
+  { path: "/some-unknown-page-123" },
+];
