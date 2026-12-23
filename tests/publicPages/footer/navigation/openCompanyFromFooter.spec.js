@@ -1,9 +1,8 @@
 import { test } from "../../../_fixtures/fixtures";
 import { CompanyPage } from "../../../../src/ui/pages/CompanyPage";
+import { COMPANIES } from "../../../../src/ui/constants/footerLinks";
 
-const companies = ["coinbase", "binance", "near", "globalid", "consensys"];
-
-for (const slug of companies) {
+for (const slug of COMPANIES) {
   test(`TC-FOOT-001: Open "${slug}" company page from the footer`, async ({
     page,
     homePage,

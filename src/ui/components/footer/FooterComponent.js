@@ -24,4 +24,14 @@ export class FooterComponent extends BaseComponent {
       await this.companyLink(slug).click();
     });
   }
+
+  linkByName(name) {
+    return this.root.getByRole("link", { name, exact: true });
+  }
+
+  async clickLink(name) {
+    await this.step(`Click "${name}" footer link`, async () => {
+      await this.linkByName(name).click();
+    });
+  }
 }
