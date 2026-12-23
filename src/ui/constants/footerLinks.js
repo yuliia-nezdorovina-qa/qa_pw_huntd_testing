@@ -60,3 +60,9 @@ export const LEGAL_LINKS = [
   { name: "Cookies policy", path: "/cookies-policy.pdf" },
   { name: "Privacy policy", path: "/privacy-policy.pdf" },
 ];
+
+export const INFO_LINKS = [
+  { name: "About us", path: "/about-us" },
+  { name: "FAQs", path: "/pricing#faq" },
+  { name: "Pricing", path: "/pricing" },
+];
