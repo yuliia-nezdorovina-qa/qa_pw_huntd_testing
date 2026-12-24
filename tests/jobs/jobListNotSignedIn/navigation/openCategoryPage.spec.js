@@ -1,5 +1,5 @@
 import { test } from "../../../_fixtures/fixtures";
-import { JobCategoryPage } from "../../../../src/ui/pages/JobCategoryPage";
+import { JobCategoryPage } from "../../../../src/ui/pages/jobs/JobCategoryPage";
 import { JOB_CATEGORIES } from "../../../../src/ui/constants/jobCategories";
 
 for (const category of JOB_CATEGORIES) {

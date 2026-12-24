@@ -33,7 +33,7 @@ export class BasePage {
   async open(directUrl = undefined) {
     await this.step(`Open ${this._pageName()} page`, async () => {
       const url = directUrl ? directUrl : this.url();
-      await this.page.goto(url);
+      await this.page.goto(url, { waitUntil: "domcontentloaded" });
     });
   }
 

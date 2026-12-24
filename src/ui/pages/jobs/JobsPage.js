@@ -1,7 +1,7 @@
 import { expect } from "@playwright/test";
-import { BasePage } from "./BasePage";
-import { JobCardComponent } from "../components/jobs/JobCardComponent";
-import { JOB_CATEGORIES } from "../constants/jobCategories";
+import { BasePage } from "../BasePage";
+import { JobCardComponent } from "../../components/jobs/JobCardComponent";
+import { JOB_CATEGORIES } from "../../constants/jobCategories";
 
 export class JobsPage extends BasePage {
   _url = "/jobs";
