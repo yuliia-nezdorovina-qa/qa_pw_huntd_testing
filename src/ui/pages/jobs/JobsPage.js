@@ -3,6 +3,7 @@ import { BasePage } from "../BasePage";
 import { JobCardComponent } from "../../components/jobs/JobCardComponent";
 import { JOB_CATEGORIES } from "../../constants/jobCategories";
 import { SignUpPromptModal } from "../../components/modal/SignUpPromptModal";
+import { SubscribeJobsComponent } from "../../components/jobs/SubscribeJobsComponent";
 
 export class JobsPage extends BasePage {
   _url = "/jobs";
@@ -11,6 +12,7 @@ export class JobsPage extends BasePage {
   constructor(page, userId = 0) {
     super(page, userId);
     this.signUpPrompt = new SignUpPromptModal(page, userId);
+    this.subscribe = new SubscribeJobsComponent(page, userId);
   }
 
   get postJobButton() {
