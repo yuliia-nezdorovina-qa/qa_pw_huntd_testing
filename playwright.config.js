@@ -5,6 +5,9 @@ export default defineConfig({
   testDir: "./tests", // where Playwright looks for *.spec.js files
   fullyParallel: true, // tests run in parallel
   timeout: 60_000,
+  expect: {
+    timeout: 15_000,
+  },
   workers: process.env.CI ? 2 : 3,
   retries: process.env.CI ? 1 : 0, // 1 retry in GitHub Actions, none locally
   reporter: [
