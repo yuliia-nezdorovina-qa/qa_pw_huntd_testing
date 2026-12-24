@@ -70,4 +70,37 @@ export class JobsPage extends BasePage {
       }
     });
   }
+
+  get addJobManuallyOption() {
+    return this.page.locator("button", { hasText: "Add job manualy" });
+  }
+
+  get importJobsOption() {
+    return this.page.locator("button", { hasText: "Import jobs from ATS" });
+  }
+
+  async clickPostJob() {
+    await this.step('Click "Post a job" button', async () => {
+      await this.postJobButton.click();
+    });
+  }
+
+  async assertPostJobOptionsVisible() {
+    await this.step('Assert "Post a job" options are visible', async () => {
+      await expect(this.addJobManuallyOption).toBeVisible();
+      await expect(this.importJobsOption).toBeVisible();
+    });
+  }
+
+  async clickTopCompanies() {
+    await this.step('Click "Top companies" button', async () => {
+      await this.topCompaniesLink.click();
+    });
+  }
+
+  async clickCategory(name) {
+    await this.step(`Click "${name}" category`, async () => {
+      await this.categoryLink(name).click();
+    });
+  }
 }
