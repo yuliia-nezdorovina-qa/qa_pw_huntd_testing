@@ -16,3 +16,9 @@ export const SIGN_UP_PROMPTS = {
     action: "Sign up",
   },
 };
+
+export const JOB_LIST_PAGES = [
+  "/jobs/web3-backend",
+  "/jobs/company/coinbase",
+  "/salaries/web3-backend",
+];
