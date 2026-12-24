@@ -1,6 +1,73 @@
+import { expect } from "@playwright/test";
 import { BasePage } from "./BasePage";
+import { JobCardComponent } from "../components/jobs/JobCardComponent";
+import { JOB_CATEGORIES } from "../constants/jobCategories";
 
 export class JobsPage extends BasePage {
   _url = "/jobs";
   _title = "Jobs";
+
+  get postJobButton() {
+    return this.page.getByRole("button", { name: "Post a job" });
+  }
+
+  get topCompaniesLink() {
+    return this.page.getByRole("link", { name: "Top companies", exact: true });
+  }
+
+  categoryLink(name) {
+    return this.page.getByRole("link", { name, exact: true });
+  }
+
+  tableHeader(name) {
+    return this.page.getByText(name, { exact: true }).first();
+  }
+
+  get jobCards() {
+    return this.page.locator("li").filter({
+      has: this.page.locator("button", { hasText: /1-click apply/i }),
+    });
+  }
+
+  get viewMoreButton() {
+    return this.page.getByRole("button", { name: "View more" });
+  }
+
+  get subscribeTitle() {
+    return this.page.getByText("Stay on top of web3 jobs");
+  }
+
+  async assertElementsVisible() {
+    await this.step("Assert Jobs page elements are visible", async () => {
+      await expect(this.postJobButton).toBeVisible();
+      await expect(this.topCompaniesLink).toBeVisible();
+
+      for (const category of JOB_CATEGORIES) {
+        await expect(this.categoryLink(category)).toBeVisible();
+      }
+
+      for (const header of ["Company | Position", "Details", "Status"]) {
+        await expect(this.tableHeader(header)).toBeVisible();
+      }
+
+      await expect(this.jobCards.first()).toBeVisible();
+      await expect(this.viewMoreButton).toBeVisible();
+      await expect(this.subscribeTitle).toBeVisible();
+    });
+  }
+
+  async assertAllJobCardsInfo() {
+    await this.step("Assert every job card has required info", async () => {
+      await expect(this.jobCards.first()).toBeVisible();
+      const count = await this.jobCards.count();
+      for (let i = 0; i < count; i++) {
+        const card = new JobCardComponent(
+          this.page,
+          this.jobCards.nth(i),
+          this.userId,
+        );
+        await card.assertInfoDisplayed();
+      }
+    });
+  }
 }
