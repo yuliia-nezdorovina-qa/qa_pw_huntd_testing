@@ -2,10 +2,16 @@ import { expect } from "@playwright/test";
 import { BasePage } from "../BasePage";
 import { JobCardComponent } from "../../components/jobs/JobCardComponent";
 import { JOB_CATEGORIES } from "../../constants/jobCategories";
+import { SignUpPromptModal } from "../../components/modal/SignUpPromptModal";
 
 export class JobsPage extends BasePage {
   _url = "/jobs";
   _title = "Jobs";
+
+  constructor(page, userId = 0) {
+    super(page, userId);
+    this.signUpPrompt = new SignUpPromptModal(page, userId);
+  }
 
   get postJobButton() {
     return this.page.getByRole("button", { name: "Post a job" });
@@ -101,6 +107,35 @@ export class JobsPage extends BasePage {
   async clickCategory(name) {
     await this.step(`Click "${name}" category`, async () => {
       await this.categoryLink(name).click();
+    });
+  }
+
+  async clickFirstJobApply() {
+    await this.step('Click "1-Click apply" on the first job', async () => {
+      const card = new JobCardComponent(
+        this.page,
+        this.jobCards.first(),
+        this.userId,
+      );
+      await card.applyButton.click();
+    });
+  }
+
+  async clickViewMore() {
+    await this.step('Click "View more" button', async () => {
+      await this.viewMoreButton.click();
+    });
+  }
+
+  async clickAddJobManually() {
+    await this.step('Click "Add job manualy" option', async () => {
+      await this.addJobManuallyOption.click();
+    });
+  }
+
+  async clickImportJobs() {
+    await this.step('Click "Import jobs from ATS" option', async () => {
+      await this.importJobsOption.click();
     });
   }
 }
